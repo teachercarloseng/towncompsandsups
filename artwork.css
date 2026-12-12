@@ -1,0 +1,129 @@
+:root {
+  --scene-sky-top: #9ecbdb;
+  --scene-sky-bot: #f4ecd4;
+  --ink-sepia: #3d4c47;
+  --ink-muted: #718078;
+  --font-display: Georgia, 'Times New Roman', serif;
+}
+body {
+  background: radial-gradient(ellipse at 8% 0%, #dfe9e0 0%, transparent 48%), radial-gradient(ellipse at 95% 25%, #f1e2c9 0%, transparent 45%), #f7f5ed;
+  background-attachment: fixed;
+}
+body.theme-golden { --scene-sky-top: #c9a5a0; --scene-sky-bot: #f5dbac; background-color: #f1e5d5; }
+body.theme-night { --scene-sky-top: #273e5a; --scene-sky-bot: #8a9da6; background: radial-gradient(ellipse at top, #43546a, #202e3b); }
+.theme-night header { background: #edf0e8; }
+.theme-night .card { background: #f2f1e8; }
+.art-moon, .art-night-tint { opacity: 0; }
+.theme-night .art-sun { opacity: 0; }
+.theme-night .art-moon { opacity: .95; }
+.theme-night .art-night-tint { opacity: .23; }
+header { border-bottom: 1px solid #75877b55; box-shadow: 0 3px 22px #273f3210; }
+.brand { color: #355348; }
+.card { border: 1px solid #8c9b8266; box-shadow: 0 12px 35px #344c3810, 0 2px 5px #344c3808; }
+.hero h1, .hero h2 { color: #355348; letter-spacing: -.035em; }
+.hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); }
+button { border-color: #7f908277; box-shadow: 0 2px 3px #273f3208; transition: background .2s, box-shadow .2s, transform .2s; }
+button:hover { box-shadow: 0 5px 12px #273f321a; }
+button:focus-visible, input:focus-visible { outline: 3px solid #b99155; outline-offset: 3px; }
+.atm-btn.active { background: #3e6053; border-color: #3e6053; color: #fff8e7; }
+.diorama-strip { gap: 14px; margin: 26px auto 4px; }
+.mini-diorama-card { width: 180px; height: 113px; overflow: hidden; border-radius: 9px; border: 4px solid #fffdf6; box-shadow: 0 6px 15px #243f3220; transform: rotate(-2deg); }
+.mini-diorama-card:nth-child(even) { transform: rotate(2deg) translateY(5px); }
+.mini-diorama-card svg { display: block; width: 100%; height: 100%; }
+.diorama-stage { background: linear-gradient(145deg, #e9eee2, #f6f0df); border: 1px solid #a1ae9366; padding: 24px 16px; gap: 18px; align-items: center; }
+.place-card { width: 285px; flex: 0 1 285px; border: 1px solid #9aa78b88; border-radius: 10px; padding: 8px 8px 14px; gap: 10px; background: #fffdf5; box-shadow: 0 7px 18px #344c3814; }
+.diorama-viewport { width: 100%; aspect-ratio: 8 / 5; overflow: hidden; border-radius: 5px; background: #b3ccbf; }
+.place-card .diorama-viewport svg { display: block; width: 100%; height: 100%; }
+.place-title { font: bold 1.15rem Georgia, serif; color: #3b5549; }
+.place-stat-badge { font-size: .85rem; background: #edf1e6; color: #53674d; }
+.highlight-winner { outline: 2px solid #c6a366; outline-offset: 3px; }
+.podium-ribbon { font-size: .78rem; letter-spacing: .05em; color: #8b6837; }
+.vs-medallion { border: 1px solid #bdc4ad; background: #fffdf4; color: #61715c; border-radius: 50%; padding: 12px; font: italic bold 1rem Georgia, serif; }
+.passport-grid { grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 16px; }
+.passport-card { border: 1px solid #a0ac9577; background: #fffdf5; box-shadow: 0 5px 13px #344c380c; border-radius: 9px; }
+.passport-card > div:first-child { height: auto !important; aspect-ratio: 8 / 5; border: none !important; border-radius: 5px !important; }
+.passport-card svg { display: block; width: 100%; height: 100%; }
+.passport-card.locked svg { filter: saturate(.4); }
+.modal-sheet { border: 1px solid #9fac94; box-shadow: 0 20px 80px #122b3455; }
+.mode-postcard { border: 1px solid #8c9b8255; box-shadow: 0 6px 20px #344c380c; }
+/* Fluid layout refinements for desktop, tablets and touch screens. */
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; }
+button, input { touch-action: manipulation; }
+
+@media (min-width: 1100px) {
+  main { width: min(100% - 40px, 1120px); }
+  .diorama-stage { gap: 20px; }
+  .place-card { flex-basis: 285px; }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  header { padding: 12px 3%; }
+  .brand { font-size: 1.15rem; }
+  .controls { justify-content: center; }
+  main { margin: 20px auto; padding-inline: 18px; }
+  .diorama-stage { gap: 14px; padding: 18px 12px; }
+  .place-card { width: auto; flex: 1 1 195px; max-width: 285px; }
+  .place-card .diorama-viewport { aspect-ratio: 8 / 5; height: auto; }
+  .passport-grid { grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  header { position: static; justify-content: center; padding: 12px 14px; }
+  .brand { width: 100%; text-align: center; font-size: 1.15rem; }
+  .controls { width: 100%; justify-content: center; gap: 7px; }
+  .controls button { min-height: 44px; padding: 8px 10px; font-size: .9rem; }
+  .counter { padding: 8px 10px; font-size: .9rem; }
+  main { margin: 16px auto; padding: 0 12px; }
+  .card { padding: 16px; border-radius: 16px; }
+  .hero h1 { font-size: clamp(1.65rem, 7vw, 2.15rem); line-height: 1.15; }
+  .hero p { font-size: .96rem; }
+  .diorama-strip { gap: 10px; margin-top: 18px; }
+  .mini-diorama-card { width: min(42vw, 150px); height: auto; aspect-ratio: 8 / 5; }
+  .modes-grid { grid-template-columns: 1fr; gap: 10px; }
+  .mode-postcard { min-height: 138px; padding: 16px; }
+  .arena-topbar { align-items: stretch; }
+  .arena-topbar > button { min-height: 44px; }
+  .metrics { width: 100%; justify-content: space-between; gap: 6px; }
+  .badge { padding: 7px 8px; font-size: .85rem; }
+  .diorama-stage { padding: 16px 10px; gap: 13px; }
+  .place-card { width: 100%; max-width: 340px; flex: 1 1 100%; }
+  .place-card .diorama-viewport { height: auto; aspect-ratio: 8 / 5; }
+  .vs-medallion { padding: 8px 11px; }
+  .prompt-badges { gap: 6px; }
+  .prompt-badges > span { font-size: .84rem; }
+  .sentence-text { font-size: 1.12rem; line-height: 1.5; }
+  .stamp-options-grid { grid-template-columns: 1fr; }
+  .stamp-choice-btn, .patch-chip, .verdict-row button { min-height: 46px; }
+  .typewriter-row { flex-direction: column; }
+  .typewriter-input { width: 100%; min-width: 0; min-height: 46px; }
+  .typewriter-row button { min-height: 46px; }
+  .feedback-strip { align-items: stretch; }
+  .feedback-strip > button { width: 100%; min-height: 46px; }
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .summary-tile { padding: 14px 8px; }
+  .summary-tile strong { font-size: 1.25rem; }
+  .summary-grid .summary-tile:last-child { grid-column: 1 / -1; }
+  .screen-summary .row { flex-direction: column; }
+  .screen-summary .row button { width: 100%; min-height: 46px; }
+  .modal-overlay { padding: 8px; }
+  .modal-sheet { width: 100%; margin: 8px auto; padding: 14px; border-radius: 14px; }
+  .modal-top { align-items: flex-start; }
+  .modal-top h2 { font-size: 1.15rem; }
+  .modal-top button { flex-shrink: 0; min-height: 42px; }
+  .passport-grid, .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .passport-card { padding: 8px; min-width: 0; }
+  .passport-card strong { text-align: center; font-size: .88rem !important; }
+}
+
+@media (max-width: 360px) {
+  .controls button { font-size: .82rem; padding-inline: 8px; }
+  .metrics { flex-wrap: wrap; justify-content: flex-start; }
+  .summary-grid { grid-template-columns: 1fr; }
+  .summary-grid .summary-tile:last-child { grid-column: auto; }
+  .passport-grid, .guide-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

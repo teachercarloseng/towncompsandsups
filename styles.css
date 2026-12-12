@@ -1,0 +1,904 @@
+/* --- GAME ARENA TOPBAR & COMPASS TIMER --- */
+    .arena-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      background: var(--card-cream);
+      border: 2px solid var(--ink-sepia);
+      border-radius: 18px;
+      padding: 11px 16px;
+    }
+
+    .arena-metrics {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .metric-chip {
+      background: var(--bg-paper);
+      border: 2px solid var(--ink-sepia);
+      border-radius: 12px;
+      padding: 5px 12px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .compass-timer-wrap {
+      width: 100%;
+      height: 13px;
+      background: var(--bg-grain);
+      border: 2px solid var(--ink-sepia);
+      border-radius: 999px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .compass-timer-wrap.visible {
+      display: block;
+    }
+
+    .compass-timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--sage-deep), var(--brass-gold), var(--wax-red));
+      transition: width 0.22s linear;
+    }
+
+    /* --- DIORAMA STAGE (2-PLACE DUEL OR 3-PLACE PODIUM) --- */
+    .diorama-stage {
+      background: linear-gradient(180deg, var(--scene-sky-top) 0%, var(--scene-sky-bot) 100%);
+      border: 2.5px solid var(--ink-sepia);
+      border-radius: 20px;
+      padding: 18px 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 16px;
+      flex-wrap: wrap;
+      min-height: 225px;
+      transition: background 0.45s ease;
+    }
+
+    .place-card {
+      background: var(--card-cream);
+      border: 2.5px solid var(--ink-sepia);
+      border-radius: 18px;
+      padding: 10px 12px 12px;
+      width: 235px;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      box-shadow: 0 5px 0 rgba(74, 63, 53, 0.16);
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .place-card.highlight-winner {
+      border-color: var(--brass-dark);
+      background: #FFFDF2;
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 7px 0 var(--brass-dark);
+    }
+
+    .podium-ribbon {
+      position: absolute;
+      top: -11px;
+      left: 12px;
+      background: var(--brass-gold);
+      border: 2px solid var(--ink-sepia);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .podium-ribbon.least-ribbon {
+      background: var(--lavender-mist);
+    }
+
+    .diorama-viewport {
+      width: 100%;
+      height: 112px;
+      border-radius: 12px;
+      border: 2px solid var(--ink-sepia);
+      overflow: hidden;
+      background: var(--scene-sky-top);
+      position: relative;
+    }
+
+    .diorama-viewport svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .place-title {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink-sepia);
+    }
+
+    .place-stat-badge {
+      background: var(--sky-watercolor);
+      border: 1.5px solid var(--ink-sepia);
+      border-radius: 10px;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink-sepia);
+      text-align: center;
+    }
+
+    .vs-medallion {
+      align-self: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--wax-red);
+      color: #FFFDF9;
+      border: 2px solid var(--ink-sepia);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 var(--wax-dark);
+    }
+
+    /* --- SENTENCE PROMPT AREA --- */
+    .prompt-section {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .prompt-badges {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .cue-pill {
+      background: var(--sage-soft);
+      border: 2px solid var(--ink-sepia);
+      border-radius: 12px;
+      padding: 5px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .expression-pill {
+      background: var(--rose-antique);
+      border: 2px dashed var(--ink-sepia);
+      border-radius: 12px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: none;
+    }
+
+    .expression-pill.visible {
+      display: inline-block;
+    }
+
+    .sentence-text {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      line-height: 1.55;
+      color: var(--ink-sepia);
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 170px;
+      padding: 2px 14px;
+      margin: 0 5px;
+      border-bottom: 3.5px solid var(--ink-sepia);
+      background: var(--bg-paper);
+      border-radius: 10px;
+      font-family: var(--font-ui);
+      font-weight: 800;
+      color: var(--lavender-deep);
+    }
+
+    .blank-slot.ok {
+      background: var(--success-soft);
+      color: var(--success-ink);
+      border-color: var(--success-ink);
+    }
+
+    .blank-slot.err {
+      background: var(--danger-soft);
+      color: var(--danger-ink);
+      border-color: var(--danger-ink);
+    }
+
+    /* --- MODE 1: STAMP QUIZ --- */
+    .stamp-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .stamp-choice-btn {
+      font-family: var(--font-ui);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--ink-sepia);
+      background: var(--card-cream);
+      border: 2.5px dashed var(--ink-sepia);
+      border-radius: 16px;
+      padding: 15px 16px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--ink-sepia);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .stamp-choice-btn:hover:not(:disabled) {
+      background: var(--peach-warm);
+      transform: translateY(-2px);
+    }
+
+    .stamp-choice-btn.is-correct {
+      background: var(--success-soft);
+      border-style: solid;
+      border-color: var(--success-ink);
+      box-shadow: 0 5px 0 var(--success-ink);
+    }
+
+    .stamp-choice-btn.is-wrong {
+      background: var(--danger-soft);
+      border-style: solid;
+      border-color: var(--danger-ink);
+      box-shadow: 0 5px 0 var(--danger-ink);
+    }
+
+    /* --- MODE 2: STAMP & PATCH ATELIER --- */
+    .stitch-container {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .patch-tray {
+      min-height: 66px;
+      background: var(--bg-paper);
+      border: 2.5px dashed var(--ink-sepia);
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .patch-pool {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .patch-chip {
+      font-family: var(--font-ui);
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--ink-sepia);
+      background: var(--lavender-mist);
+      border: 2px solid var(--ink-sepia);
+      border-radius: 12px;
+      padding: 9px 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--ink-sepia);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .patch-chip.placed {
+      background: var(--brass-gold);
+    }
+
+    .patch-chip:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .patch-chip:disabled {
+      opacity: 0.34;
+      cursor: default;
+    }
+
+    /* --- MODE 3: TRAVELER'S TYPEWRITER --- */
+    .typewriter-box {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .typewriter-row {
+      display: flex;
+      width: 100%;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .typewriter-input {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--ink-sepia);
+      background: var(--bg-paper);
+      border: 2.5px solid var(--ink-sepia);
+      border-radius: 14px;
+      padding: 12px 18px;
+      min-width: 270px;
+      flex: 1;
+      text-align: center;
+      outline: none;
+    }
+
+    .typewriter-input:focus {
+      background: #FFFFFF;
+      border-color: var(--sky-deep);
+    }
+
+    .hint-scroll {
+      background: var(--peach-warm);
+      border: 2px dashed var(--ink-sepia);
+      border-radius: 14px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .hint-scroll.visible {
+      display: block;
+    }
+
+    /* --- MODE 4: POSTCARD PROOFREADER --- */
+    .proofreader-box {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .tourist-postcard-note {
+      background: #FFFDF5;
+      border: 2px dashed var(--ink-sepia);
+      border-radius: 18px;
+      padding: 16px 20px;
+      font-family: var(--font-display);
+      font-size: 1.26rem;
+      line-height: 1.5;
+      text-align: center;
+      width: 100%;
+    }
+
+    .verdict-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .fix-picker-box {
+      width: 100%;
+      background: var(--bg-paper);
+      border: 2px solid var(--ink-sepia);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      display: none;
+    }
+
+    .fix-picker-box.visible {
+      display: block;
+    }
+
+    /* --- ACTION BUTTONS & FEEDBACK --- */
+    .atelier-btn {
+      font-family: var(--font-ui);
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink-sepia);
+      border: 2px solid var(--ink-sepia);
+      border-radius: 14px;
+      padding: 11px 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--ink-sepia);
+      transition: transform 0.12s ease;
+    }
+
+    .atelier-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn-sage  { background: var(--sage-soft); }
+    .btn-peach { background: var(--peach-warm); }
+    .btn-sky   { background: var(--sky-watercolor); }
+    .btn-gold  { background: var(--brass-gold); }
+    .btn-rose  { background: var(--rose-antique); }
+
+    .feedback-strip {
+      margin-top: 18px;
+      border: 2.5px solid var(--ink-sepia);
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: pageTurn 0.25s ease;
+    }
+
+    .feedback-strip.visible { display: flex; }
+    .feedback-strip.ok      { background: var(--success-soft); }
+    .feedback-strip.err     { background: var(--danger-soft); }
+
+    /* --- SUMMARY & MODALS --- */
+    .summary-postcard {
+      max-width: 680px;
+      margin: 12px auto;
+      text-align: center;
+      background: linear-gradient(155deg, var(--card-cream) 0%, var(--sky-watercolor) 100%);
+    }
+
+    .summary-grid {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 18px 0 22px;
+    }
+
+    .summary-tile {
+      background: var(--card-cream);
+      border: 2px solid var(--ink-sepia);
+      border-radius: 16px;
+      padding: 12px 20px;
+      min-width: 140px;
+    }
+
+    .summary-tile strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 38, 32, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 600;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-sheet {
+      background: var(--bg-paper);
+      border: 3px double var(--ink-sepia);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 960px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px dashed var(--ink-sepia);
+    }
+
+    .modal-top h2 {
+      font-family: var(--font-display);
+      font-size: 1.48rem;
+    }
+
+    .passport-banner {
+      background: var(--card-cream);
+      border: 2px solid var(--ink-sepia);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .passport-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+      gap: 12px;
+    }
+
+    .passport-card {
+      background: var(--card-cream);
+      border: 2px solid var(--ink-sepia);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+
+    .passport-card:hover { transform: translateY(-3px); }
+    .passport-card.locked { background: #E9E1D4; opacity: 0.72; }
+    .passport-card.locked svg { filter: grayscale(1) brightness(0.45); }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 14px;
+    }
+
+    .guide-box {
+      background: var(--card-cream);
+      border: 2px solid var(--ink-sepia);
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+
+    .guide-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin-bottom: 5px;
+    }
+
+    .guide-box p {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .guide-samples {
+      background: var(--bg-paper);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.52;
+    }
+
+    @media (max-width: 700px) {
+      .atelier-hero h2 { font-size: 1.48rem; }
+      .sentence-text { font-size: 1.15rem; }
+      .place-card { width: 100%; max-width: 280px; }
+    }
+  </style>
+</head>
+<body class="theme-morning">
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- TOP ATELIER HEADER -->
+  <header class="atelier-header">
+    <div class="atelier-brand" onclick="goHome()" title="Return to Travel Atelier">
+      <div class="brand-seal">🧭</div>
+      <div class="brand-copy">
+        <h1>The Storybook Travel Atelier</h1>
+        <span>Comparatives &amp; Superlatives • Year 6</span>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div class="atmosphere-switcher" title="Change Scenic Lighting">
+        <button class="atm-btn active" id="atm-morning" onclick="setAtmosphere('morning')">☀️ Day</button>
+        <button class="atm-btn" id="atm-golden" onclick="setAtmosphere('golden')">🌅 Sunset</button>
+        <button class="atm-btn" id="atm-night" onclick="setAtmosphere('night')">🌙 Night</button>
+      </div>
+
+      <div class="seal-counter" title="Golden Wax Seals earned">
+        <span>🏵️</span>
+        <span id="btn-count">0</span>
+        <span>Seals</span>
+      </div>
+
+      <button class="nav-pill pill-passport" onclick="openPassportModal()">
+        <span>🛂</span> Travel Passport (<span id="unlocked-count">4</span>/22)
+      </button>
+
+      <button class="nav-pill pill-guide" onclick="openGuideModal()">
+        <span>📖</span> Grammar Field Guide
+      </button>
+
+      <button class="nav-pill pill-sound" id="sound-toggle-btn" onclick="toggleSound()">
+        <span id="sound-icon">🔊</span> <span id="sound-label">Audio On</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="atelier-stage">
+    <!-- SCREEN 1: HOME MENU -->
+    <section id="screen-home" class="screen active">
+      <div class="postcard-frame atelier-hero">
+        <div class="postmark-badge">ATELIER<br/>YEAR 6<br/>POST</div>
+        <span class="luggage-tag">Welcome, Young Explorer!</span>
+        <h2>Craft Postcards &amp; Compare Amazing Places!</h2>
+        <p>
+          Master comparatives (<strong>more historical than</strong>, <strong>cheaper than</strong>, <strong>better</strong>, <strong>worse</strong>)
+          and superlatives (<strong>the most exciting</strong>, <strong>the least crowded</strong>, <strong>the best</strong>, <strong>the worst</strong>)
+          across 22 illustrated storybook destinations!
+        </p>
+        <div class="diorama-strip" id="hero-diorama-strip"></div>
+      </div>
+
+      <!-- Grammar Focus Filter -->
+      <div class="focus-bar">
+        <span class="focus-label">🎯 Grammar Focus Deck:</span>
+        <div class="focus-pills">
+          <button class="focus-pill active" id="focus-all" onclick="setGrammarFocus('all')">All Unit 2 Rules (Balanced)</button>
+          <button class="focus-pill" id="focus-irregular" onclick="setGrammarFocus('irregular')">⭐ Irregulars &amp; "The Least"</button>
+          <button class="focus-pill" id="focus-long" onclick="setGrammarFocus('long')">🏛️ Long Adjectives &amp; Spelling</button>
+        </div>
+      </div>
+
+      <!-- 5 Game Modes -->
+      <div class="modes-grid">
+        <button class="mode-postcard m-card-1" onclick="startMode('quiz')">
+          <div>
+            <div class="mode-stamp-icon">🏞️</div>
+            <h3>1. Postcard Duel &amp; Podium</h3>
+            <p>Compare 2 or 3 illustrated places and stamp the right comparative or superlative!</p>
+          </div>
+          <span class="mode-cta">▶ Start Duel (10 Rounds)</span>
+        </button>
+
+        <button class="mode-postcard m-card-2" onclick="startMode('stitch')">
+          <div>
+            <div class="mode-stamp-icon">🏷️</div>
+            <h3>2. Stamp &amp; Patch Atelier</h3>
+            <p>Build <em>the most</em>, <em>the least</em>, and tricky spelling endings from scrambled stamps!</p>
+          </div>
+          <span class="mode-cta">▶ Craft Tags (10 Rounds)</span>
+        </button>
+
+        <button class="mode-postcard m-card-3" onclick="startMode('typewriter')">
+          <div>
+            <div class="mode-stamp-icon">⌨️</div>
+            <h3>3. Traveler's Typewriter</h3>
+            <p>Type the exact adjective form directly onto the vintage postcard label!</p>
+          </div>
+          <span class="mode-cta">▶ Type Postcards (10 Rounds)</span>
+        </button>
+
+        <button class="mode-postcard m-card-4" onclick="startMode('proofreader')">
+          <div>
+            <div class="mode-stamp-icon">🔍</div>
+            <h3>4. Postcard Proofreader</h3>
+            <p>Inspect tourist postcards! Approve accurate sentences or fix grammar mistakes!</p>
+          </div>
+          <span class="mode-cta">▶ Inspect Cards (10 Rounds)</span>
+        </button>
+
+        <button class="mode-postcard m-card-5" onclick="startMode('express')">
+          <div>
+            <div class="mode-stamp-icon">🧭</div>
+            <h3>5. Grand Atlas Express</h3>
+            <p>12-round timed expedition mixing all challenges with streak wax-seal bonuses!</p>
+          </div>
+          <span class="mode-cta">▶ Board Express (12 Rounds)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE GAME ARENA -->
+    <section id="screen-game" class="screen">
+      <div class="arena-topbar">
+        <button class="nav-pill pill-back" onclick="goHome()">← Atelier Desk</button>
+        <div class="arena-metrics">
+          <span class="metric-chip" id="mode-badge">Mode</span>
+          <span class="metric-chip">Stop: <strong id="round-num">1</strong>/<strong id="total-rounds-num">10</strong></span>
+          <span class="metric-chip">Streak: <strong id="streak-num">0</strong> 🔥</span>
+        </div>
+        <div class="compass-timer-wrap" id="compass-timer-wrap">
+          <div class="compass-timer-fill" id="compass-timer-fill"></div>
+        </div>
+      </div>
+
+      <div class="postcard-frame">
+        <div class="postmark-badge">ROYAL<br/>TRAVEL<br/>POST</div>
+
+        <div class="diorama-stage" id="diorama-stage"></div>
+
+        <div class="prompt-section">
+          <div class="prompt-badges">
+            <span class="luggage-tag">Adjective: <strong id="base-adj-label">historical</strong></span>
+            <span class="cue-pill" id="grammar-cue-label">Compare 2 places</span>
+            <span class="expression-pill" id="expression-ribbon">Expression</span>
+          </div>
+          <div class="sentence-text" id="sentence-display"></div>
+        </div>
+
+        <!-- Mode 1 UI -->
+        <div id="ui-quiz" class="stamp-options-grid" style="display:none;"></div>
+
+        <!-- Mode 2 UI -->
+        <div id="ui-stitch" class="stitch-container" style="display:none;">
+          <div class="patch-tray" id="stitch-tray"></div>
+          <div class="patch-pool" id="stitch-pool"></div>
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <button class="atelier-btn btn-peach" onclick="undoStitchTile()">↩ Undo Stamp</button>
+            <button class="atelier-btn btn-sage" id="btn-check-stitch" onclick="checkStitchAnswer()">🏵️ Stamp Postcard!</button>
+          </div>
+        </div>
+
+        <!-- Mode 3 UI -->
+        <div id="ui-typewriter" class="typewriter-box" style="display:none;">
+          <div class="typewriter-row">
+            <input type="text" id="typewriter-input" class="typewriter-input" placeholder="Type comparative or superlative..." autocomplete="off" spellcheck="false" />
+            <button class="atelier-btn btn-sage" id="btn-check-typewriter" onclick="checkTypewriterAnswer()">✔ Stamp Label</button>
+          </div>
+          <button class="atelier-btn btn-sky" onclick="toggleTypewriterHint()">💡 Cartographer's Hint</button>
+          <div class="hint-scroll" id="typewriter-hint-box"></div>
+        </div>
+
+        <!-- Mode 4 UI -->
+        <div id="ui-proofreader" class="proofreader-box" style="display:none;">
+          <div class="tourist-postcard-note" id="proofreader-card"></div>
+          <div class="verdict-row" id="proofreader-verdict-row">
+            <button class="atelier-btn btn-sage" onclick="submitProofreaderVerdict(true)">✔ APPROVED (No Mistakes)</button>
+            <button class="atelier-btn btn-rose" onclick="submitProofreaderVerdict(false)">✖ FIX MISTAKE</button>
+          </div>
+          <div class="fix-picker-box" id="proofreader-fix-box">
+            <p style="font-weight:800; margin-bottom:10px;">Select the corrected grammar form:</p>
+            <div class="stamp-options-grid" id="proofreader-fix-options"></div>
+          </div>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div class="feedback-strip" id="feedback-banner">
+          <div style="flex:1; min-width:220px;">
+            <strong id="feedback-title" style="display:block; font-size:1.06rem; margin-bottom:3px;"></strong>
+            <span id="feedback-msg" style="font-size:0.93rem; font-weight:700; line-height:1.38;"></span>
+          </div>
+          <button class="atelier-btn btn-gold" id="btn-next-round" onclick="nextRound()">Next Destination →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: SUMMARY -->
+    <section id="screen-summary" class="screen">
+      <div class="postcard-frame summary-postcard">
+        <span class="luggage-tag">Expedition Log Complete!</span>
+        <h2 style="font-family:var(--font-display); font-size:1.88rem; margin-top:10px;">It Was Great! Splendid Exploring! 🎉</h2>
+        <p style="font-weight:700; color:var(--ink-muted); margin-top:6px;">
+          Your golden wax seals unlock new illustrated places in your Travel Passport!
+        </p>
+        <div class="summary-grid">
+          <div class="summary-tile"><strong id="sum-score">8/10</strong><span>Accurate Cards</span></div>
+          <div class="summary-tile"><strong id="sum-seals">+16 🏵️</strong><span>Wax Seals Earned</span></div>
+          <div class="summary-tile"><strong id="sum-unlocked">6/22</strong><span>Places Unlocked</span></div>
+        </div>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <button class="atelier-btn btn-sage" onclick="replayCurrentMode()">🔄 Replay Expedition</button>
+          <button class="atelier-btn btn-rose" onclick="openPassportModal()">🛂 Open Passport</button>
+          <button class="atelier-btn btn-gold" onclick="goHome()">🏠 Atelier Desk</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL 1: MY TRAVEL PASSPORT (22 DIORAMAS) -->
+  <div class="modal-overlay" id="modal-passport" onclick="closeModalOnOverlay(event, 'modal-passport')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h2>🛂 My Travel Passport (<span id="modal-unlocked-count">4</span>/22 Places)</h2>
+        <button class="nav-pill pill-back" onclick="closeModal('modal-passport')">✕ Close</button>
+      </div>
+      <div class="passport-banner" id="passport-speech">
+        Click any unlocked destination postcard to read a travel note using Unit 2 expressions!
+      </div>
+      <div class="passport-grid" id="passport-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: GRAMMAR FIELD GUIDE -->
+  <div class="modal-overlay" id="modal-guide" onclick="closeModalOnOverlay(event, 'modal-guide')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h2>📖 Explorer's Grammar Field Guide (Year 6)</h2>
+        <button class="nav-pill pill-back" onclick="closeModal('modal-guide')">✕ Close</button>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-box" style="background:var(--sky-watercolor);">
+          <h3>1. Short Adjectives (1 syllable)</h3>
+          <p>Add <strong>-er</strong> (+ <em>than</em>) or <strong>the -est</strong>.</p>
+          <div class="guide-samples">
+            cheap → cheap<strong>er</strong> / <strong>the</strong> cheap<strong>est</strong><br/>
+            kind → kind<strong>er</strong> / <strong>the</strong> kind<strong>est</strong><br/>
+            long, slow, weak, small, short, fast, light, strong, cold, tall
+          </div>
+        </div>
+        <div class="guide-box" style="background:var(--sage-soft);">
+          <h3>2. Ending in -e &amp; CVC Doubling</h3>
+          <p><strong>-e</strong> → add <strong>-r / -st</strong>. <strong>CVC</strong> → double final consonant!</p>
+          <div class="guide-samples">
+            brave → brave<strong>r</strong> / <strong>the</strong> brave<strong>st</strong><br/>
+            big → bi<strong>gg</strong>er / <strong>the</strong> bi<strong>gg</strong>est<br/>
+            hot → ho<strong>tt</strong>er / <strong>the</strong> ho<strong>tt</strong>est
+          </div>
+        </div>
+        <div class="guide-box" style="background:var(--lavender-mist);">
+          <h3>3. Ending in -y</h3>
+          <p>Change <strong>-y</strong> to <strong>-i</strong> + <strong>-er / -est</strong> (also <em>shy → shyer</em>).</p>
+          <div class="guide-samples">
+            tidy → tid<strong>ier</strong> / <strong>the</strong> tid<strong>iest</strong><br/>
+            messy → mess<strong>ier</strong> / <strong>the</strong> mess<strong>iest</strong><br/>
+            heavy → heav<strong>ier</strong> / <strong>the</strong> heav<strong>iest</strong><br/>
+            friendly → friendl<strong>ier</strong> / <strong>the</strong> friendl<strong>iest</strong>
+          </div>
+        </div>
+        <div class="guide-box" style="background:var(--peach-warm);">
+          <h3>4. Long Adjectives (2+ syllables)</h3>
+          <p>Use <strong>more ... (than)</strong> or <strong>the most ...</strong></p>
+          <div class="guide-samples">
+            historical → <strong>more</strong> historical / <strong>the most</strong> historical<br/>
+            crowded, expensive, exciting, relaxing, frightening, modern, confident, nervous, embarrassed, careful, selfish, dangerous, beautiful, famous, boring, aggressive
+          </div>
+        </div>
+        <div class="guide-box" style="background:var(--rose-antique);">
+          <h3>5. Superlative of Inferiority ("The Least")</h3>
+          <p>Use <strong>the least + adjective</strong> for the lowest degree!</p>
+          <div class="guide-samples">
+            The park is <strong>the least crowded</strong> place in this town.<br/>
+            This book shop is <strong>the least expensive</strong> on this street.
+          </div>
+        </div>
+        <div class="guide-box" style="background:#FFF3B0;">
+          <h3>6. Irregular Stars ⭐</h3>
+          <p>Special forms — never add -er or -est!</p>
+          <div class="guide-samples">
+            good → <strong>better</strong> (than) → <strong>the best</strong><br/>
+            bad → <strong>worse</strong> (than) → <strong>the worst</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
